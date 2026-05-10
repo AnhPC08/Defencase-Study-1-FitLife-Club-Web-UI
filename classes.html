@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lịch học - FitLife Premium</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Inter", sans-serif;
+      }
+    </style>
+  </head>
+  <body
+    class="bg-zinc-950 text-zinc-100 selection:bg-red-600 selection:text-white"
+  >
+    <!-- --- HEADER / NAVIGATION --- -->
+    <nav
+      class="fixed top-0 w-full z-50 bg-zinc-950/95 border-b border-zinc-800"
+    >
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-20 items-center">
+          <!-- Logo -->
+          <a href="index.html" class="flex items-center gap-2 cursor-pointer">
+            <div
+              class="w-10 h-10 bg-red-600 rounded flex items-center justify-center"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="text-white"
+              >
+                <path d="m6.5 6.5 11 11" />
+                <path d="m21 21-1-1" />
+                <path d="m3 3 1 1" />
+                <path d="m18 22 4-4" />
+                <path d="m2 6 4-4" />
+                <path d="m3 10 7-7" />
+                <path d="m14 21 7-7" />
+              </svg>
+            </div>
+            <span class="text-2xl font-black uppercase italic tracking-tighter">
+              FitLife<span class="text-red-600">.</span>
+            </span>
+          </a>
+
+          <!-- Menu Desktop -->
+          <div class="hidden md:flex items-center gap-12">
+            <a
+              href="index.html"
+              class="text-xs font-bold uppercase tracking-widest hover:text-red-600 transition-colors text-zinc-400"
+              >Trang chủ</a
+            >
+            <a
+              href="classes.html"
+              class="text-xs font-bold uppercase tracking-widest hover:text-red-600 transition-colors text-red-600"
+              >Lịch học</a
+            >
+            <a
+              href="contact.html"
+              class="text-xs font-bold uppercase tracking-widest hover:text-red-600 transition-colors text-zinc-400"
+              >Liên hệ</a
+            >
+            <a
+              href="login.html"
+              class="text-xs font-bold uppercase tracking-widest hover:text-red-600 transition-colors text-zinc-400"
+              >Đăng nhập</a
+            >
+            <a
+              href="signup.html"
+              class="ml-4 bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded text-xs font-black uppercase tracking-widest transition-all shadow-lg shadow-red-600/20"
+              >Bắt đầu ngay</a
+            >
+          </div>
+
+          <!-- Nút Menu Mobile -->
+          <button
+            onclick="
+              document.getElementById('mobile-menu').classList.toggle('hidden')
+            "
+            class="md:hidden text-zinc-100"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <line x1="4" x2="20" y1="12" y2="12" />
+              <line x1="4" x2="20" y1="6" y2="6" />
+              <line x1="4" x2="20" y1="18" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Mobile nội dung -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-zinc-900 border-b border-zinc-800 px-4 py-6 flex flex-col gap-4"
+      >
+        <a href="index.html" class="text-left font-bold uppercase py-2"
+          >Trang chủ</a
+        >
+        <a href="classes.html" class="text-left font-bold uppercase py-2"
+          >Lịch học</a
+        >
+        <a href="contact.html" class="text-left font-bold uppercase py-2"
+          >Liên hệ</a
+        >
+        <a
+          href="login.html"
+          class="text-left font-bold uppercase py-2 text-red-600"
+          >Đăng nhập</a
+        >
+        <a
+          href="signup.html"
+          class="bg-red-600 text-white py-4 rounded font-black uppercase mt-2 text-center"
+          >Bắt đầu ngay</a
+        >
+      </div>
+    </nav>
+
+    <!-- --- PHẦN NỘI DUNG CHÍNH --- -->
+    <main class="pt-20">
+      <section id="classes" class="py-24 max-w-7xl mx-auto px-4">
+        <div class="text-center mb-16">
+          <h1 class="text-5xl font-black uppercase italic mb-6">
+            Danh sách <span class="text-red-600">Lớp học</span>
+          </h1>
+          <p class="text-zinc-500 italic">
+            Tìm bộ môn phù hợp với năng lượng và đam mê của bạn.
+          </p>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Class Item 1 -->
+          <div
+            class="bg-zinc-900 rounded overflow-hidden group border border-zinc-800"
+          >
+            <div class="h-56 relative overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=1840&auto=format&fit=crop"
+                class="w-full h-full object-cover transition-transform group-hover:scale-110"
+              />
+              <div
+                class="absolute top-4 left-4 bg-red-600 text-white px-3 py-1 text-xs font-black uppercase italic"
+              >
+                Free
+              </div>
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-black uppercase italic mb-4">
+                Yoga Zen
+              </h3>
+              <div class="text-zinc-500 italic text-sm space-y-2 mb-6">
+                <p>HLV: <strong>Thanh Thảo</strong></p>
+                <p>Lịch: Mon, Wed, Fri - 07:00</p>
+              </div>
+              <a
+                href="signup.html"
+                class="w-full bg-zinc-950 group-hover:bg-red-600 text-white py-4 rounded font-black uppercase transition-all block text-center"
+                >Tham gia ngay</a
+              >
+            </div>
+          </div>
+          <!-- Class Item 2 -->
+          <div
+            class="bg-zinc-900 rounded overflow-hidden group border border-zinc-800"
+          >
+            <div class="h-56 relative overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=2070&auto=format&fit=crop"
+                class="w-full h-full object-cover transition-transform group-hover:scale-110"
+              />
+              <div
+                class="absolute top-4 left-4 bg-red-600 text-white px-3 py-1 text-xs font-black uppercase italic"
+              >
+                Gold
+              </div>
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-black uppercase italic mb-4">
+                Power HIIT
+              </h3>
+              <div class="text-zinc-500 italic text-sm space-y-2 mb-6">
+                <p>HLV: <strong>Hoàng Long</strong></p>
+                <p>Lịch: Tue, Thu - 18:30</p>
+              </div>
+              <a
+                href="signup.html"
+                class="w-full bg-zinc-950 group-hover:bg-red-600 text-white py-4 rounded font-black uppercase transition-all block text-center"
+                >Tham gia ngay</a
+              >
+            </div>
+          </div>
+          <!-- Class Item 3 -->
+          <div
+            class="bg-zinc-900 rounded overflow-hidden group border border-zinc-800"
+          >
+            <div class="h-56 relative overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=2070&auto=format&fit=crop"
+                class="w-full h-full object-cover transition-transform group-hover:scale-110"
+              />
+              <div
+                class="absolute top-4 left-4 bg-red-600 text-white px-3 py-1 text-xs font-black uppercase italic"
+              >
+                Gold
+              </div>
+            </div>
+            <div class="p-8">
+              <h3 class="text-2xl font-black uppercase italic mb-4">
+                Pilates Core
+              </h3>
+              <div class="text-zinc-500 italic text-sm space-y-2 mb-6">
+                <p>HLV: <strong>Kiều Anh</strong></p>
+                <p>Lịch: Mon, Thu - 09:00</p>
+              </div>
+              <a
+                href="signup.html"
+                class="w-full bg-zinc-950 group-hover:bg-red-600 text-white py-4 rounded font-black uppercase transition-all block text-center"
+                >Tham gia ngay</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- --- FOOTER --- -->
+    <footer class="bg-zinc-950 border-t border-zinc-900 pt-20 pb-10">
+      <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-4 gap-12 mb-16">
+        <div class="space-y-6">
+          <div class="flex items-center gap-2">
+            <div
+              class="w-8 h-8 bg-red-600 rounded flex items-center justify-center"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="text-white"
+              >
+                <path d="m6.5 6.5 11 11" />
+                <path d="m21 21-1-1" />
+                <path d="m3 3 1 1" />
+                <path d="m18 22 4-4" />
+                <path d="m2 6 4-4" />
+                <path d="m3 10 7-7" />
+                <path d="m14 21 7-7" />
+              </svg>
+            </div>
+            <span class="text-xl font-black uppercase italic">FitLife.</span>
+          </div>
+          <p class="text-zinc-500 text-sm italic">
+            Nơi thay đổi cuộc sống của bạn thông qua sự nỗ lực và tập luyện mỗi
+            ngày.
+          </p>
+          <div class="flex gap-4">
+            <a href="#" class="text-zinc-500 hover:text-red-500"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" /></svg
+            ></a>
+            <a href="#" class="text-zinc-500 hover:text-red-500"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                /></svg
+            ></a>
+            <a href="#" class="text-zinc-500 hover:text-red-500"
+              ><svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"
+                /></svg
+            ></a>
+          </div>
+        </div>
+        <div>
+          <h4 class="font-black uppercase italic mb-6">XEM THÊM</h4>
+          <div class="flex flex-col gap-3 text-zinc-500 text-sm italic">
+            <a
+              href="index.html"
+              class="text-left hover:text-red-600 transition-colors"
+              >Trang chủ</a
+            >
+            <a
+              href="classes.html"
+              class="text-left hover:text-red-600 transition-colors"
+              >Lịch học</a
+            >
+            <a
+              href="contact.html"
+              class="text-left hover:text-red-600 transition-colors"
+              >Liên hệ</a
+            >
+          </div>
+        </div>
+        <div>
+          <h4 class="font-black uppercase italic mb-6">MÔN HỌC</h4>
+          <ul class="flex flex-col gap-3 text-zinc-500 text-sm italic">
+            <li>Yoga & Meditation</li>
+            <li>Power HIIT & Gym</li>
+            <li>Body Combat Dance</li>
+            <li>Pilates Core Fit</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-black uppercase italic mb-6">BẢN ĐỒ</h4>
+          <div
+            class="h-32 bg-zinc-900 rounded border border-zinc-800 flex items-center justify-center italic text-zinc-600 text-xs text-center p-4"
+          >
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3725.6186579273594!2d106.69917917480477!3d10.76874048937954!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752f4047371d91%3A0x93327f47fdea198d!2zMSBOYW0gS-G7syBLaOG7n2kgTmdoxKlhLCBC4bq_biBUaMOgbmgsIEjhu5MgQ2jDrSBNaW5oIDcwMDAwMCwgVmnhu4d0IE5hbQ!5e1!3m2!1svi!2s!4v1778454207761!5m2!1svi!2s"
+              class="border-0"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            >
+            </iframe>
+          </div>
+        </div>
+      </div>
+      <div class="text-center pt-8 border-t border-zinc-900">
+        <p
+          class="text-zinc-600 text-xs font-bold uppercase italic tracking-widest"
+        >
+          © 2026 FitLife Premium Fitness Club.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
